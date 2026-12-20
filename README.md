@@ -42,9 +42,11 @@ MIT-licensed stdio MCP bridge and offline P-256 dossier verifier for the [TRELVA
 
 ### 1. Offline Proof Dossier Verification (CLI)
 ```bash
+npm ci --ignore-scripts --no-audit --no-fund
 curl -fsS https://trelvan-core-api.fly.dev/v1/sample -o sample-dossier.json
 node bin/trelvan-mcp.mjs verify-dossier sample-dossier.json
-node bin/trelvan-mcp.mjs verify-dossier sample-dossier.json --pinned-key <66-char-sec1-p256-hex>
+# Optional with an independently trusted key
+# node bin/trelvan-mcp.mjs verify-dossier sample-dossier.json --pinned-key <66-char-sec1-p256-hex>
 ```
 
 ### 2. Local stdio MCP Server
