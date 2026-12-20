@@ -1,0 +1,10 @@
+{
+  "name": "trelvan-mcp",
+  "version": "0.1.0",
+  "description": "Deterministic TRELVAN v5.3 verification, CDCL-SAT, WASM compilation & offline NIST P-256 Proof Dossier verifier.",
+  "mcpServers": {
+    "trelvan": {
+      "url": "https://trelvan-core-api.fly.dev/mcp"
+    }
+  }
+}

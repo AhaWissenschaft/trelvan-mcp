@@ -1,0 +1,11 @@
+{
+  "name": "trelvan-mcp",
+  "version": "0.1.0",
+  "description": "Thin MIT stdio MCP bridge & offline NIST P-256 Proof Dossier verifier for TRELVAN v5.3.",
+  "mcpServers": {
+    "trelvan": {
+      "command": "npx",
+      "args": ["-y", "trelvan-mcp"]
+    }
+  }
+}

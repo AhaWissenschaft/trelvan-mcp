@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ahawissenschaft/trelvan-mcp",
+  "description": "Deterministic Trelvan-DSL/WASM equivalence, CDCL-SAT RUP proofs, and NIST P-256 EC-ZK receipts via x402 v2 (Base USDC) or Bearer API key, plus offline dossier verification.",
+  "repository": {
+    "url": "https://github.com/AhaWissenschaft/trelvan-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "trelvan-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TRELVAN_API_URL",
+          "description": "Remote TRELVAN API base URL (default: https://trelvan-core-api.fly.dev).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TRELVAN_API_KEY",
+          "description": "Optional prepaid Bearer API key for dual-rail access without an x402 wallet.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X402_PRIVATE_KEY",
+          "description": "Optional EVM private key for local Base Mainnet USDC EIP-3009 signing (never leaves your machine except signed authorization).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://trelvan-core-api.fly.dev/mcp"
+    }
+  ]
+}
