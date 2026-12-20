@@ -18,7 +18,7 @@ https://trelvan-core-api.fly.dev/mcp
   "mcpServers": {
     "trelvan": {
       "command": "npx",
-      "args": ["-y", "trelvan-mcp"],
+      "args": ["-y", "@ahawissenschaft/trelvan-mcp"],
       "env": {
         "TRELVAN_API_KEY": "",
         "X402_PRIVATE_KEY": ""
@@ -30,6 +30,6 @@ https://trelvan-core-api.fly.dev/mcp
 
 ## Option 3: Standalone offline verifier CLI
 ```bash
-npx -y trelvan-mcp verify-dossier ./sample-dossier.json
-npx -y trelvan-mcp verify-dossier ./sample-dossier.json --pinned-key 03D6E610F9504C6BCC4FC5BAE630C1EABB348CBE5DD5EFD270B5821E8DDB3D886C
+npx -y @ahawissenschaft/trelvan-mcp verify-dossier ./kernelbench-relu-dossier.json
+npx -y @ahawissenschaft/trelvan-mcp verify-dossier ./kernelbench-relu-dossier.json --pinned-key 03D6E610F9504C6BCC4FC5BAE630C1EABB348CBE5DD5EFD270B5821E8DDB3D886C
 ```

@@ -3,7 +3,7 @@
     "schema": "trelvan-proof-dossier-v1",
     "productVersion": "TRELVAN v5.1",
     "dossierId": "TRV-DOSSIER-8C27649AF7",
-    "generatedAtIso": "2026-12-20T01:25:00.000Z",
+    "generatedAtIso": "2026-12-20T01:35:00.000Z",
     "program": {
       "id": "sensor-fusion",
       "name": "Autonome Sensorfusion",
@@ -22,21 +22,21 @@
         "legacyTiming": {
           "warmupRuns": 2,
           "sampleCount": 5,
-          "medianMs": 3.13,
-          "p95Ms": 5.32,
-          "minMs": 0.5,
-          "maxMs": 5.32
+          "medianMs": 1.78,
+          "p95Ms": 4.32,
+          "minMs": 0.51,
+          "maxMs": 4.32
         },
         "optimizedTiming": {
           "warmupRuns": 2,
           "sampleCount": 5,
-          "medianMs": 0.04,
-          "p95Ms": 0.17,
+          "medianMs": 0.01,
+          "p95Ms": 0.07,
           "minMs": 0.01,
-          "maxMs": 0.17
+          "maxMs": 0.07
         },
-        "medianSpeedup": 78.25,
-        "p95Speedup": 31.294
+        "medianSpeedup": 178,
+        "p95Speedup": 61.714
       },
       "equivalence": {
         "inputSha256": "DDABD33131EB493A48BE449C9D2D42528892E803DC89DDC01668A2376955963C",
@@ -114,68 +114,139 @@
         "computeSharePct": 0.65
       },
       "financialImpact": {
-        "monthlySavingsEur": 28876,
-        "annualSavingsEur": 346512,
-        "energyCostSavingsEurYear": 10577,
-        "totalAnnualBenefitEur": 357089,
-        "efficiencyGainPct": 64.2,
+        "monthlySavingsEur": 29086,
+        "annualSavingsEur": 349032,
+        "energyCostSavingsEurYear": 10654,
+        "totalAnnualBenefitEur": 359686,
+        "efficiencyGainPct": 64.6,
         "computeSharePct": 0.65,
         "fixedInfraSharePct": 35,
         "fixedMonthlyBaselineEur": 15750,
         "optimizableMonthlyComputeEur": 29250,
-        "amdahlFormulaText": "65 % × (1 − 1 / 78.25) = 64.2 % (Fixkosten-Sockel: 35 %)",
-        "savedComputeHoursYear": 89940,
-        "savedKwhYear": 37775,
-        "savedCo2TonsYear": 14.4,
-        "projectedMonthlySpendAfterEur": 16124,
-        "hybridPlatformArrEur": 28567,
-        "verifiedValueTierEur": 24996,
-        "netCustomerGainEurYear": 303526,
+        "amdahlFormulaText": "65 % × (1 − 1 / 178.00) = 64.6 % (Fixkosten-Sockel: 35 %)",
+        "savedComputeHoursYear": 90592,
+        "savedKwhYear": 38049,
+        "savedCo2TonsYear": 14.5,
+        "projectedMonthlySpendAfterEur": 15914,
+        "hybridPlatformArrEur": 28775,
+        "verifiedValueTierEur": 25178,
+        "netCustomerGainEurYear": 305733,
         "recommendedModelNote": "Modellrechnung auf Basis lokaler Messungen und konfigurierter Kosten. Keine garantierte Ersparnis."
       }
     }
   },
-  "payloadSha256": "C9096D582BE4155C2D57BFAE8ADFC30FAC5355087D5280205A9AB412793BA82D",
+  "payloadSha256": "6417FF7F314AD3EBCDD445FAFC39F28EE9AAF15A9901A48C33A05F33E402EDEB",
   "signature": {
     "algorithm": "ECDSA-P256-SHA256-DET",
-    "messageSha256": "624B13DD8D60ED5D6D81BC506EC284A4E99BD251611BA3640020B8761EABFB32",
-    "rHex": "F3441EC85B4C90EC1D5F1EC4C1E5807E2933335481BEEDB55FBFE73E15CBA8C7",
-    "sHex": "78252638D7F83E5A8B26D96E2E468A2C5C5744376D01BAC2CD03635E3955E754",
+    "messageSha256": "69546A76A814EA3BDE54AE49A82EBDD82658C03201D4336DAC2B56D48D6155C7",
+    "rHex": "B7C147FB4D975E7AA6924D773B5977561441015F5E4DEAB491DB3A98AEF870EE",
+    "sHex": "48BD24A223598BE730027D9B9149F410FEAE69900F3E1083CCA53568899FA1E7",
     "publicKeyHex": "03D6E610F9504C6BCC4FC5BAE630C1EABB348CBE5DD5EFD270B5821E8DDB3D886C"
   },
   "verificationCommand": "node trelvan-cli.mjs verify-dossier trv-dossier-8c27649af7.json",
   "pinnedVerificationCommand": "TRELVAN_TRUSTED_PUBLIC_KEY=03D6E610F9504C6BCC4FC5BAE630C1EABB348CBE5DD5EFD270B5821E8DDB3D886C node trelvan-cli.mjs verify-dossier trv-dossier-8c27649af7.json",
-  "kernelBenchDemo": {
+  "kernelBenchComparison": {
     "sourceRepository": "https://github.com/ScalingIntelligence/KernelBench",
     "sourceFile": "KernelBench/level1/19_ReLU.py",
     "license": "MIT",
-    "referenceSpec": "torch.relu(x) (batch_size=4096, dim=393216)",
-    "dslRepresentation": "fn kernelbench_19_relu(x: f32): f32 { let y: f32 = 0.0; if (x > 0.0) { y = x; } else { y = 0.0; } return y; }",
-    "beforeAfterVerification": {
-      "equivalence": {
-        "endpoint": "/v1/verify/equivalence",
-        "receiptSha256": "96CC74B3D4AC7FF34D6DEB9EBCFE17CA6F30D63D18313C4C27F009F64FFB2984",
-        "wasmBytes": 198,
-        "wasmSha256": "1424795D513768EA667A5028A11658E31D430C5FB15E0C849B69C5DD0BB300AF",
-        "ssaSha256": "5B684601BA0932D9BC49C54DBBD300EC5FAA527D8D08FC117DCE79AC8CDFCD73",
-        "wasmValid": true,
-        "ok": true,
-        "maxUlpDiff": 0,
-        "trialCount": 3
-      },
-      "optimizedWasm": {
-        "wasmBytes": 198,
-        "wasmSha256": "1424795D513768EA667A5028A11658E31D430C5FB15E0C849B69C5DD0BB300AF",
-        "ssaSha256": "5B684601BA0932D9BC49C54DBBD300EC5FAA527D8D08FC117DCE79AC8CDFCD73",
-        "wasmValid": true
+    "referenceSpec": "ReLU(x) = max(0, x) (upstream get_inputs() uses torch.rand in [0, 1), which hides missing negative clamping)",
+    "referenceSource": "fn kernelbench_19_relu_ref(x: f32): f32 { let y: f32 = 0.0; if (x > 0.0) { y = x; } else { y = 0.0; } return y; }",
+    "buggyCandidateSource": "fn kernelbench_19_relu_buggy(x: f32): f32 { return x; }",
+    "referenceWasm": {
+      "wasmBytes": 198,
+      "wasmSha256": "1424795D513768EA667A5028A11658E31D430C5FB15E0C849B69C5DD0BB300AF",
+      "ssaSha256": "5B684601BA0932D9BC49C54DBBD300EC5FAA527D8D08FC117DCE79AC8CDFCD73",
+      "wasmValid": true
+    },
+    "buggyCandidateWasm": {
+      "wasmBytes": 94,
+      "wasmSha256": "405F7D0A2933AC758D9EA013E2C30CA1A2B841E29DDE2B4F070213088EBE4D96",
+      "ssaSha256": "79FDDAB19B5235A53415E6902988DFFF7641920A9EEBCC639E04922A923DD298",
+      "wasmValid": true
+    },
+    "positiveInputDomainCheck": {
+      "inputs": [
+        0,
+        0.5,
+        3.25
+      ],
+      "allMatch": true,
+      "maxAbsDelta": 0,
+      "results": [
+        {
+          "x": 0,
+          "referenceOutput": 0,
+          "buggyOutput": 0,
+          "absDelta": 0,
+          "matches": true
+        },
+        {
+          "x": 0.5,
+          "referenceOutput": 0.5,
+          "buggyOutput": 0.5,
+          "absDelta": 0,
+          "matches": true
+        },
+        {
+          "x": 3.25,
+          "referenceOutput": 3.25,
+          "buggyOutput": 3.25,
+          "absDelta": 0,
+          "matches": true
+        }
+      ],
+      "note": "Non-negative inputs match identically — naive [0, 1) tests miss the defect."
+    },
+    "negativeInputDomainCheck": {
+      "inputs": [
+        -0.25,
+        -1.5,
+        -42
+      ],
+      "allMatch": false,
+      "maxAbsDelta": 42,
+      "results": [
+        {
+          "x": -0.25,
+          "referenceOutput": 0,
+          "buggyOutput": -0.25,
+          "absDelta": 0.25,
+          "matches": false
+        },
+        {
+          "x": -1.5,
+          "referenceOutput": 0,
+          "buggyOutput": -1.5,
+          "absDelta": 1.5,
+          "matches": false
+        },
+        {
+          "x": -42,
+          "referenceOutput": 0,
+          "buggyOutput": -42,
+          "absDelta": 42,
+          "matches": false
+        }
+      ],
+      "counterexampleCount": 3,
+      "primaryCounterexample": {
+        "x": -1.5,
+        "referenceOutput": 0,
+        "buggyOutput": -1.5,
+        "absDelta": 1.5,
+        "matches": false
       }
     },
-    "negativeCounterexample": {
-      "checkId": "overflow-bug-finder",
-      "status": "SAT",
-      "propertyHolds": false,
-      "counterexampleSummary": "Konkretes Gegenbeispiel gefunden: a = 31, b = 31 → a + b = 62 ≥ 32 (Überlauf!)",
-      "explanation": "Gegenprobe für den CDCL-Solver: Bei einem ungeschützten 5-Bit-Addierer liefert der Solver nicht fälschlich UNSAT, sondern konstruiert eine exakte Bit-Belegung (SAT), die den Überlauf auslöst."
+    "equivalent": false,
+    "verdict": "NON_EQUIVALENT_BUG_DETECTED",
+    "honestyNote": "Top-level `payload` / `signature` is the pinned TRELVAN Proof Dossier self-check; `kernelBenchComparison` records the real compiled-WASM differential test of ReLU(x)=max(0,x) vs identity f(x)=x (with its own ECDSA P-256 signature below).",
+    "comparisonSha256": "EED869162010F9FC81766D90C8E05402DBF0749D14C57B342E147E82519DCCA3",
+    "comparisonSignature": {
+      "algorithm": "ECDSA-P256-SHA256-DET",
+      "messageSha256": "8E4A363C694C4A1F50A896753CB70D42700AA0BEFF81A6D5573E11DB411675D2",
+      "rHex": "BD65498705FAED59647D0A2EDBBA52744C13E2D1299DC58C592290B32C70B775",
+      "sHex": "3C5114C38CA562EE6BF0E5E11070C7D45C394CA1293A92D06C4DA774B99F4ABC",
+      "publicKeyHex": "03D6E610F9504C6BCC4FC5BAE630C1EABB348CBE5DD5EFD270B5821E8DDB3D886C"
     }
   }
 }

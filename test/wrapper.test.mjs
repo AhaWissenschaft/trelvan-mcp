@@ -3,10 +3,38 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 import { verifyDossierOffline } from '../src/verify-dossier.mjs';
 
 const BIN_PATH = fileURLToPath(new URL('../bin/trelvan-mcp.mjs', import.meta.url));
+const DOSSIER_PATH = fileURLToPath(new URL('../examples/kernelbench-relu-dossier.json', import.meta.url));
 const API_URL = process.env.TRELVAN_API_URL || 'https://trelvan-core-api.fly.dev';
+const PINNED_KEY = '03D6E610F9504C6BCC4FC5BAE630C1EABB348CBE5DD5EFD270B5821E8DDB3D886C';
+
+test('KernelBench 19_ReLU dossier verifies offline and documents negative non-equivalence', () => {
+  const raw = readFileSync(DOSSIER_PATH, 'utf8');
+  const res = verifyDossierOffline(raw, PINNED_KEY);
+  assert.equal(res.valid, true, res.error);
+  assert.equal(res.issuerPinned, true);
+  const parsed = JSON.parse(raw);
+  const cmp = parsed.kernelBenchComparison;
+  assert.equal(cmp.equivalent, false);
+  assert.equal(cmp.verdict, 'NON_EQUIVALENT_BUG_DETECTED');
+  assert.equal(cmp.positiveInputDomainCheck.allMatch, true);
+  assert.equal(cmp.negativeInputDomainCheck.allMatch, false);
+  assert.equal(cmp.negativeInputDomainCheck.primaryCounterexample.x, -1.5);
+  assert.equal(cmp.negativeInputDomainCheck.primaryCounterexample.referenceOutput, 0);
+  assert.equal(cmp.negativeInputDomainCheck.primaryCounterexample.buggyOutput, -1.5);
+});
+
+test('CLI --help exits 0 and mentions @ahawissenschaft/trelvan-mcp', async () => {
+  const child = spawn(process.execPath, [BIN_PATH, '--help'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let out = '';
+  child.stdout.on('data', (d) => (out += d.toString('utf8')));
+  const code = await new Promise((resolve) => child.once('exit', resolve));
+  assert.equal(code, 0);
+  assert.match(out, /@ahawissenschaft\/trelvan-mcp/);
+});
 
 test('verifyDossierOffline validates live /v1/sample and rejects 1-byte tamper', async () => {
   const res = await fetch(`${API_URL}/v1/sample`);

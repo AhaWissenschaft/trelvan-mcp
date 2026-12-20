@@ -37,8 +37,34 @@ const LOCAL_TOOLS = [
   },
 ];
 
-// CLI subcommand: trelvan-mcp verify-dossier <file> [--pinned-key <hex>]
+// CLI subcommands: --help, --version, verify-dossier <file> [--pinned-key <hex>]
 const args = process.argv.slice(2);
+if (args.includes('--help') || args.includes('-h')) {
+  process.stdout.write(
+    [
+      '@ahawissenschaft/trelvan-mcp v' + PACKAGE_VERSION,
+      'Thin MIT stdio MCP bridge & offline NIST P-256 Proof Dossier verifier.',
+      '',
+      'Usage:',
+      '  npx -y @ahawissenschaft/trelvan-mcp                     Start stdio MCP bridge',
+      '  npx -y @ahawissenschaft/trelvan-mcp verify-dossier <file> [--pinned-key <sec1-hex>]',
+      '  npx -y @ahawissenschaft/trelvan-mcp --help              Show this help',
+      '  npx -y @ahawissenschaft/trelvan-mcp --version           Show version',
+      '',
+      'Env vars:',
+      '  TRELVAN_API_URL              Base URL (default: https://trelvan-core-api.fly.dev)',
+      '  TRELVAN_API_KEY              Optional prepaid Bearer API key (dual-rail)',
+      '  X402_PRIVATE_KEY             Optional EVM key for local Base USDC EIP-3009 signing',
+      '  TRELVAN_TRUSTED_PUBLIC_KEY   Optional pinned NIST P-256 compressed SEC1 hex key',
+      '',
+    ].join('\n'),
+  );
+  process.exit(0);
+}
+if (args.includes('--version') || args.includes('-v')) {
+  process.stdout.write(`${PACKAGE_VERSION}\n`);
+  process.exit(0);
+}
 if (args[0] === 'verify-dossier') {
   const filePath = args[1];
   if (!filePath) {

@@ -5,7 +5,7 @@
   "mcpServers": {
     "trelvan": {
       "command": "npx",
-      "args": ["-y", "trelvan-mcp"]
+      "args": ["-y", "@ahawissenschaft/trelvan-mcp"]
     }
   }
 }

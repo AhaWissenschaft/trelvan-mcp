@@ -10,7 +10,7 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "trelvan-mcp",
+      "identifier": "@ahawissenschaft/trelvan-mcp",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
