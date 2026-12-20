@@ -5,7 +5,7 @@ import { verifyDossierOffline } from '../src/verify-dossier.mjs';
 import { callRemoteTool, fetchRemoteTools, fetchSampleDossier } from '../src/x402-client.mjs';
 
 const PROTOCOL_VERSION = '2025-06-18';
-const PACKAGE_VERSION = '0.1.0';
+const PACKAGE_VERSION = '0.1.1';
 
 const LOCAL_TOOLS = [
   {

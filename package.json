@@ -1,7 +1,7 @@
 {
   "name": "@ahawissenschaft/trelvan-mcp",
   "mcpName": "io.github.ahawissenschaft/trelvan-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Thin MIT stdio MCP bridge & standalone offline NIST P-256 Proof Dossier verifier for TRELVAN v5.4 (https://trelvan-core-api.fly.dev).",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "access": "public"
   },
   "bin": {
-    "trelvan-mcp": "./bin/trelvan-mcp.mjs"
+    "trelvan-mcp": "bin/trelvan-mcp.mjs"
   },
   "files": [
     "bin/",
@@ -46,7 +46,7 @@
   "homepage": "https://ahawissenschaft.github.io/trelvan/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AhaWissenschaft/trelvan-mcp.git"
+    "url": "git+https://github.com/AhaWissenschaft/trelvan-mcp.git"
   },
   "bugs": {
     "url": "https://github.com/AhaWissenschaft/trelvan-mcp/issues"
