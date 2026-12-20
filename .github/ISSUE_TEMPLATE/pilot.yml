@@ -1,0 +1,28 @@
+name: Request a regression pilot
+description: Discuss one numerical rewrite and a reproducible test case. English or German.
+title: "[Pilot] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This request is public and non-binding. Use synthetic examples only. Keep source code, customer data, contact details, credentials and wallet information private.
+        Diese Anfrage ist öffentlich und unverbindlich. Bitte nur erfundene Beispiele verwenden. Keine Firmeninterna, Kontaktdaten oder Schlüssel posten.
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed? / Was wurde geändert?
+      placeholder: "Example: a generated rewrite replaced a clamp with an identity operation."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Erwartetes Verhalten
+      placeholder: "Example: negative inputs must produce zero. A failing CI test should identify the input."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Runtime or CI system / Laufzeitumgebung oder CI
+      placeholder: "Node.js 22, GitHub Actions"

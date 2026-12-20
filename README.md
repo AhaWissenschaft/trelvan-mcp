@@ -1,11 +1,32 @@
-# @ahawissenschaft/trelvan-mcp
+# TRELVAN MCP · Find regressions in numerical rewrites
 
-![TRELVAN Core API](./assets/trelvan-endcard.jpg)
+A code generator replaces ReLU with `return x`. Every test using inputs between 0 and 1 still passes. Try **−1.5** and the rewrite returns **−1.5** where the reference returns **0**.
 
-Thin **MIT-licensed** stdio MCP bridge and standalone **offline NIST P-256 Proof Dossier verifier** for the [TRELVAN v5.4 Verifier API](https://ahawissenschaft.github.io/trelvan/).
+[See the six recorded cases](examples/kernelbench-relu-dossier.json) · [Watch the 10-second demo](https://ahawissenschaft.github.io/trelvan/assets/trelvan-demo.mp4) · [Request a pilot](https://github.com/AhaWissenschaft/trelvan-mcp/issues/new?template=pilot.yml)
 
-- **10s Demo Clip:** https://ahawissenschaft.github.io/trelvan/assets/trelvan-demo.mp4
-- **Killer-Demo #1 (KernelBench `level1/19_ReLU.py`, MIT):** [examples/kernelbench-relu-dossier.json](./examples/kernelbench-relu-dossier.json) — compiled WASM differential proof of **ReLU(x) = max(0, x)** vs buggy identity **f(x) = x** (all match on non-negative `[0, 0.5, 3.25]` where `torch.rand` tests pass; **NON_EQUIVALENT** with negative counterexamples `[-0.25, -1.5, -42.0]`, e.g. `x = -1.5`: ref `0` vs buggy `-1.5`), signed with pinned NIST P-256 key.
+### Replay the example locally
+
+With Node.js 20+ and Git, run these commands. No wallet, npm install or API key is needed.
+
+```bash
+git clone --depth 1 https://github.com/AhaWissenschaft/trelvan-mcp.git
+cd trelvan-mcp
+node examples/replay.mjs
+```
+
+The script recomputes both formulas in JavaScript and checks them against the recorded outputs. Three inputs reveal the bug. This finite test does not establish equivalence for all inputs. The CLI below checks the signed dossier payload separately.
+
+### B2B pilot · One regression test for your CI
+
+Have a numerical rewrite that passes your tests but changes results? For one small function and a synthetic input range, the proposed **€249 pilot** covers a reproducible test script, observed differences and a CI command. If the tested cases agree, the report lists the cases and limits. Scope and final price are agreed before work begins.
+
+**Deutsch** · Wir vergleichen für eine kleine Rechenfunktion Original und Änderung mit synthetischen Testdaten. Für den Pilot sind **249 €** vorgesehen. Sie erhalten ein Testskript, die Ergebnisse und den Befehl für Ihre CI. Umfang und Preis vereinbaren wir vorab.
+
+[Unverbindlich anfragen / Request a pilot](https://github.com/AhaWissenschaft/trelvan-mcp/issues/new?template=pilot.yml) · Public GitHub issue. Bitte keine vertraulichen Daten posten.
+
+## @ahawissenschaft/trelvan-mcp
+
+MIT-licensed stdio MCP bridge and offline P-256 dossier verifier for the [TRELVAN API](https://ahawissenschaft.github.io/trelvan/).
 
 > **Zero proprietary core code:** This repository contains only HTTP/MCP client glue, local EIP-3009 signing helpers, and a standalone offline verifier built on Node.js `node:crypto`.
 
@@ -21,6 +42,7 @@ Thin **MIT-licensed** stdio MCP bridge and standalone **offline NIST P-256 Proof
 
 ### 1. Offline Proof Dossier Verification (CLI)
 ```bash
+curl -fsS https://trelvan-core-api.fly.dev/v1/sample -o sample-dossier.json
 node bin/trelvan-mcp.mjs verify-dossier sample-dossier.json
 node bin/trelvan-mcp.mjs verify-dossier sample-dossier.json --pinned-key <66-char-sec1-p256-hex>
 ```
