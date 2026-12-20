@@ -1,6 +1,11 @@
 # trelvan-mcp
 
-Thin **MIT-licensed** stdio MCP bridge and standalone **offline NIST P-256 Proof Dossier verifier** for the [TRELVAN v5.3 Verifier API](https://ahawissenschaft.github.io/trelvan/).
+![TRELVAN Core API](./assets/trelvan-endcard.jpg)
+
+Thin **MIT-licensed** stdio MCP bridge and standalone **offline NIST P-256 Proof Dossier verifier** for the [TRELVAN v5.4 Verifier API](https://ahawissenschaft.github.io/trelvan/).
+
+- **10s Demo Clip:** https://ahawissenschaft.github.io/trelvan/assets/trelvan-demo.mp4
+- **Killer-Demo #1 (KernelBench `level1/19_ReLU.py`, MIT):** [examples/kernelbench-relu-dossier.json](./examples/kernelbench-relu-dossier.json) (passing `0 ULP` WASM equivalence + concrete `SAT` negative counterexample + pinned NIST P-256 signature)
 
 > **Zero proprietary core code:** This repository contains only HTTP/MCP client glue, local EIP-3009 signing helpers, and a standalone offline verifier built on Node.js `node:crypto`.
 

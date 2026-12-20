@@ -1,0 +1,181 @@
+{
+  "payload": {
+    "schema": "trelvan-proof-dossier-v1",
+    "productVersion": "TRELVAN v5.1",
+    "dossierId": "TRV-DOSSIER-8C27649AF7",
+    "generatedAtIso": "2026-12-20T01:25:00.000Z",
+    "program": {
+      "id": "sensor-fusion",
+      "name": "Autonome Sensorfusion",
+      "domain": "Robotik & Echtzeit-Perzeption",
+      "hardware": "gpu-warp",
+      "generation": 0,
+      "nodeCount": 12,
+      "baselineNodeCount": 12
+    },
+    "locallyProven": {
+      "benchmark": {
+        "datasetSize": 1024,
+        "warmupRuns": 2,
+        "measuredRuns": 5,
+        "precision": "f64",
+        "legacyTiming": {
+          "warmupRuns": 2,
+          "sampleCount": 5,
+          "medianMs": 3.13,
+          "p95Ms": 5.32,
+          "minMs": 0.5,
+          "maxMs": 5.32
+        },
+        "optimizedTiming": {
+          "warmupRuns": 2,
+          "sampleCount": 5,
+          "medianMs": 0.04,
+          "p95Ms": 0.17,
+          "minMs": 0.01,
+          "maxMs": 0.17
+        },
+        "medianSpeedup": 78.25,
+        "p95Speedup": 31.294
+      },
+      "equivalence": {
+        "inputSha256": "DDABD33131EB493A48BE449C9D2D42528892E803DC89DDC01668A2376955963C",
+        "legacyOutputSha256": "2CF1C6C60976489677FC0C4392BF6FBC0A57FB19767F7C0D55B91B53DE46561D",
+        "optimizedOutputSha256": "2CF1C6C60976489677FC0C4392BF6FBC0A57FB19767F7C0D55B91B53DE46561D",
+        "outputsHashIdentical": true,
+        "comparedElements": 1024,
+        "mismatches": 0,
+        "maxAbsDelta": 0,
+        "wasmValid": true,
+        "wasmBytes": 377,
+        "wasmSha256": "6CCDF90CA18A7144E784A665FA63DFE9CD0ECF67651321B8C51249664D88EA4B",
+        "deterministicReplayVerified": true
+      },
+      "satSmtTraces": [
+        {
+          "checkId": "branchless-abs-equiv",
+          "title": "Bit-Circuit-Äquivalenz: Branchless abs(x) (6-Bit Bit-Blasting)",
+          "bitWidth": 6,
+          "status": "UNSAT",
+          "propertyHolds": true,
+          "numVariables": 110,
+          "initialClauses": 328,
+          "learnedClauses": 43,
+          "conflicts": 44,
+          "propagations": 2352,
+          "rupTraceSteps": 44,
+          "rupEndsWithEmptyClause": true,
+          "cnfSha256": "CF3F6E53ABAF59336E7F1E5A0ED5DADE5DF4BAC8C64930CB2BF24CCD6ECE3AE8",
+          "rupTraceSha256": "D7E175742EDA2A26F129046F56E0904D831C0AA0A7CD392DF3E9F1D872560006"
+        },
+        {
+          "checkId": "div-by-zero-guard",
+          "title": "Division-durch-Null-Unmöglichkeit (Bit-Vector-Beweis)",
+          "bitWidth": 6,
+          "status": "UNSAT",
+          "propertyHolds": true,
+          "numVariables": 8,
+          "initialClauses": 10,
+          "learnedClauses": 0,
+          "conflicts": 1,
+          "propagations": 2,
+          "rupTraceSteps": 1,
+          "rupEndsWithEmptyClause": true,
+          "cnfSha256": "1E6BA8EED9F4AEE227AC4DAC8854E037234576CC38F1000BB1F1C8F6F9C2643A",
+          "rupTraceSha256": "CF1CBB66A638B4860A516671FB74850E6CCF787FE6C4C8D29E9C04EFE880BD05"
+        },
+        {
+          "checkId": "array-bounds-safety",
+          "title": "Array-Index-Bounds-Sicherheit (Speicherschutz)",
+          "bitWidth": 6,
+          "status": "UNSAT",
+          "propertyHolds": true,
+          "numVariables": 9,
+          "initialClauses": 8,
+          "learnedClauses": 0,
+          "conflicts": 1,
+          "propagations": 3,
+          "rupTraceSteps": 1,
+          "rupEndsWithEmptyClause": true,
+          "cnfSha256": "E54141089567CDE9DDAD642A268FB3130C89764A5990D36C305170AE2781A7F3",
+          "rupTraceSha256": "CF1CBB66A638B4860A516671FB74850E6CCF787FE6C4C8D29E9C04EFE880BD05"
+        }
+      ],
+      "allChecksPassed": true
+    },
+    "modelled": {
+      "disclaimer": "MODELLIERT — Szenariorechnung nach Amdahls Gesetz auf Basis konfigurierter Kostenannahmen und lokaler Median-Laufzeit. Keine reale Abrechnung und keine garantierte Einsparung.",
+      "financialConfig": {
+        "monthlyCloudSpendEur": 45000,
+        "clusterCount": 16,
+        "kwhPriceEur": 0.28,
+        "serverWattsPerNode": 420,
+        "revenueModel": "arbitrage",
+        "computeSharePct": 0.65
+      },
+      "financialImpact": {
+        "monthlySavingsEur": 28876,
+        "annualSavingsEur": 346512,
+        "energyCostSavingsEurYear": 10577,
+        "totalAnnualBenefitEur": 357089,
+        "efficiencyGainPct": 64.2,
+        "computeSharePct": 0.65,
+        "fixedInfraSharePct": 35,
+        "fixedMonthlyBaselineEur": 15750,
+        "optimizableMonthlyComputeEur": 29250,
+        "amdahlFormulaText": "65 % × (1 − 1 / 78.25) = 64.2 % (Fixkosten-Sockel: 35 %)",
+        "savedComputeHoursYear": 89940,
+        "savedKwhYear": 37775,
+        "savedCo2TonsYear": 14.4,
+        "projectedMonthlySpendAfterEur": 16124,
+        "hybridPlatformArrEur": 28567,
+        "verifiedValueTierEur": 24996,
+        "netCustomerGainEurYear": 303526,
+        "recommendedModelNote": "Modellrechnung auf Basis lokaler Messungen und konfigurierter Kosten. Keine garantierte Ersparnis."
+      }
+    }
+  },
+  "payloadSha256": "C9096D582BE4155C2D57BFAE8ADFC30FAC5355087D5280205A9AB412793BA82D",
+  "signature": {
+    "algorithm": "ECDSA-P256-SHA256-DET",
+    "messageSha256": "624B13DD8D60ED5D6D81BC506EC284A4E99BD251611BA3640020B8761EABFB32",
+    "rHex": "F3441EC85B4C90EC1D5F1EC4C1E5807E2933335481BEEDB55FBFE73E15CBA8C7",
+    "sHex": "78252638D7F83E5A8B26D96E2E468A2C5C5744376D01BAC2CD03635E3955E754",
+    "publicKeyHex": "03D6E610F9504C6BCC4FC5BAE630C1EABB348CBE5DD5EFD270B5821E8DDB3D886C"
+  },
+  "verificationCommand": "node trelvan-cli.mjs verify-dossier trv-dossier-8c27649af7.json",
+  "pinnedVerificationCommand": "TRELVAN_TRUSTED_PUBLIC_KEY=03D6E610F9504C6BCC4FC5BAE630C1EABB348CBE5DD5EFD270B5821E8DDB3D886C node trelvan-cli.mjs verify-dossier trv-dossier-8c27649af7.json",
+  "kernelBenchDemo": {
+    "sourceRepository": "https://github.com/ScalingIntelligence/KernelBench",
+    "sourceFile": "KernelBench/level1/19_ReLU.py",
+    "license": "MIT",
+    "referenceSpec": "torch.relu(x) (batch_size=4096, dim=393216)",
+    "dslRepresentation": "fn kernelbench_19_relu(x: f32): f32 { let y: f32 = 0.0; if (x > 0.0) { y = x; } else { y = 0.0; } return y; }",
+    "beforeAfterVerification": {
+      "equivalence": {
+        "endpoint": "/v1/verify/equivalence",
+        "receiptSha256": "96CC74B3D4AC7FF34D6DEB9EBCFE17CA6F30D63D18313C4C27F009F64FFB2984",
+        "wasmBytes": 198,
+        "wasmSha256": "1424795D513768EA667A5028A11658E31D430C5FB15E0C849B69C5DD0BB300AF",
+        "ssaSha256": "5B684601BA0932D9BC49C54DBBD300EC5FAA527D8D08FC117DCE79AC8CDFCD73",
+        "wasmValid": true,
+        "ok": true,
+        "maxUlpDiff": 0,
+        "trialCount": 3
+      },
+      "optimizedWasm": {
+        "wasmBytes": 198,
+        "wasmSha256": "1424795D513768EA667A5028A11658E31D430C5FB15E0C849B69C5DD0BB300AF",
+        "ssaSha256": "5B684601BA0932D9BC49C54DBBD300EC5FAA527D8D08FC117DCE79AC8CDFCD73",
+        "wasmValid": true
+      }
+    },
+    "negativeCounterexample": {
+      "checkId": "overflow-bug-finder",
+      "status": "SAT",
+      "propertyHolds": false,
+      "counterexampleSummary": "Konkretes Gegenbeispiel gefunden: a = 31, b = 31 → a + b = 62 ≥ 32 (Überlauf!)",
+      "explanation": "Gegenprobe für den CDCL-Solver: Bei einem ungeschützten 5-Bit-Addierer liefert der Solver nicht fälschlich UNSAT, sondern konstruiert eine exakte Bit-Belegung (SAT), die den Überlauf auslöst."
+    }
+  }
+}
